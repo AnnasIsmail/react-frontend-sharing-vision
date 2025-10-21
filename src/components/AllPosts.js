@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Box,
@@ -48,7 +48,7 @@ function AllPosts() {
 
   const itemsPerPage = getItemsPerPage();
 
-  const fetchArticles = async (pageNum = 1) => {
+  const fetchArticles = useCallback(async (pageNum = 1) => {
     setLoading(true);
     setError(null);
     try {
@@ -73,7 +73,7 @@ function AllPosts() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [tabValue, itemsPerPage]);
 
   const refreshArticles = async () => {
     await fetchArticles(page);
@@ -81,7 +81,7 @@ function AllPosts() {
 
   useEffect(() => {
     fetchArticles(page);
-  }, [page, tabValue]);
+  }, [page, tabValue, fetchArticles]);
 
 
   const handleTabChange = (event, newValue) => {
@@ -140,14 +140,6 @@ function AllPosts() {
     setPage(value);
   };
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'publish': return 'success';
-      case 'draft': return 'warning';
-      case 'thrash': return 'error';
-      default: return 'default';
-    }
-  };
 
   return (
     <Box>

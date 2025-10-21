@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Box,
   Paper,
@@ -23,7 +23,7 @@ function Preview() {
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = getPreviewItemsPerPage();
 
-  const fetchArticles = async (pageNum = 1) => {
+  const fetchArticles = useCallback(async (pageNum = 1) => {
     setLoading(true);
     setError(null);
     try {
@@ -39,11 +39,11 @@ function Preview() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [itemsPerPage]);
 
   useEffect(() => {
     fetchArticles(page);
-  }, [page]);
+  }, [page, fetchArticles]);
 
   const handlePageChange = (event, value) => {
     setPage(value);
